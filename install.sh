@@ -1,14 +1,8 @@
-#!/usr/bin/env bash
-set -euo pipefail
+#!/bin/sh
+set -e
+cd "$(dirname "$0")"
 
-ROOT="$(cd "$(dirname "$0")" && pwd)"
-
-brew bundle --file="$ROOT/Brewfile"
-
-mkdir -p "$HOME/.config"
-
-for item in "$ROOT"/.config/*; do
-  ln -sfn "$item" "$HOME/.config/${item##*/}"
-done
-
-ln -sfn "$ROOT/.zshrc" "$HOME/.zshrc"
+brew bundle
+mkdir -p ~/.config
+ln -sfv "$PWD"/.zshrc ~
+ln -sfv "$PWD"/.config/* ~/.config
