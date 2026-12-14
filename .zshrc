@@ -3,7 +3,7 @@ export XDG_CONFIG_HOME=$HOME/.config
 export EDITOR=nvim
 export CLICOLOR=1
 
-typeset -U path
+typeset -U path fpath
 path=( $HOMEBREW_PREFIX/opt/libpq/bin $path )
 
 HISTFILE=~/.zsh_history
@@ -25,8 +25,6 @@ bindkey -M vicmd v edit-command-line
 
 alias v=nvim
 
-j() { jq -C "${2:-.}" "$1" | less -R }
-
 venv() {
   local dir=$PWD venv
 
@@ -42,7 +40,7 @@ venv() {
 
   if [[ -n $venv ]]; then
     export VIRTUAL_ENV=$venv
-    path=($venv/bin ${path:#"$venv/bin"})
+    path=($venv/bin $path)
   fi
 }
 
