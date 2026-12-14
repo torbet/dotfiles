@@ -6,6 +6,7 @@ vim.o.signcolumn = "yes"
 vim.o.wrap = false
 vim.o.smoothscroll = true
 vim.o.winborder = "rounded"
+vim.o.pumborder = "rounded"
 
 vim.o.shiftwidth = 2
 vim.o.tabstop = 2
@@ -15,7 +16,6 @@ vim.o.completeopt = "menuone,noselect,fuzzy"
 vim.o.ignorecase = true
 vim.o.smartcase = true
 
-vim.o.mouse = "a"
 vim.o.clipboard = "unnamedplus"
 vim.o.undofile = true
 vim.o.swapfile = false
